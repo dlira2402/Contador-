@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'info_screen.dart';
 
 class Home_screen extends StatefulWidget {
   const Home_screen({super.key});
@@ -9,6 +10,7 @@ class Home_screen extends StatefulWidget {
 
 class _Home_screenState extends State<Home_screen> {
   num number = 0; 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -17,20 +19,21 @@ class _Home_screenState extends State<Home_screen> {
           child: ListView(
             children: [
               const ListTile(
-                leading: CircleAvatar(child: Icon(Icons.person)),
+                leading: CircleAvatar(backgroundImage: AssetImage('assets/fotico.png')),
                 title: Text('Daniel Lira'),
               ),
               const Divider(),
-              // ListTile( 
-              //   title: const Text('Info'),
-              //   onTap: () {
-              //     Navigator.pop(context);
-              //     Navigator.of(context).push(
-              //        MaterialPageRoute( // aqui meto la otra pantalla
-              //        ),
-              //     ),
-              //   },
-              // ),
+              ListTile(
+                title: const Text('Info'),
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const InfoScreen(),
+                    ),
+                  );
+                },
+              ),
             ],
           ),
         ),
